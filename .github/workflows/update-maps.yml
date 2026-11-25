@@ -1,0 +1,56 @@
+name: Update map catalogue
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-map-catalogue-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Never let another branch overwrite the public catalogue.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Uses only runner-provided git/python3 and our own generator. No external action code.
+      - name: Generate and commit maps.json
+        env:
+          REPOSITORY_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$REPOSITORY_TOKEN" | base64 -w0)"
+          unset REPOSITORY_TOKEN
+          checkout="$RUNNER_TEMP/map-catalogue-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$checkout"
+          git -C "$checkout" init --quiet
+          cd "$checkout"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # A concurrent human push must never be overwritten. Regenerate from its newer HEAD.
+          for attempt in 1 2 3; do
+            git fetch --quiet --depth=1 origin "$GITHUB_REF"
+            git checkout --quiet --detach FETCH_HEAD
+            python3 tools/update_maps.py
+            git add -- maps.json
+            if git diff --cached --quiet; then
+              echo 'Map catalogue is already current.'
+              exit 0
+            fi
+            git commit --quiet -m 'Update maps.json'
+            if git push origin "HEAD:$GITHUB_REF"; then
+              exit 0
+            fi
+          done
+          echo 'Catalogue push failed; run this workflow again after resolving branch permissions or concurrent updates.' >&2
+          exit 1

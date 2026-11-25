@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "maps": [
+    {
+      "name": "Belleau Wood.armamap",
+      "path": "Belleau Wood.armamap",
+      "size": 34227382
+    },
+    {
+      "name": "Chernarus.armamap",
+      "path": "Chernarus.armamap",
+      "size": 27481221
+    },
+    {
+      "name": "Dunaj.armamap",
+      "path": "Dunaj.armamap",
+      "size": 30762918
+    },
+    {
+      "name": "Everon.armamap",
+      "path": "Everon.armamap",
+      "size": 24162275
+    },
+    {
+      "name": "Gogland.armamap",
+      "path": "Gogland.armamap",
+      "size": 31298868
+    },
+    {
+      "name": "Gulfcoast Islands.armamap",
+      "path": "Gulfcoast Islands.armamap",
+      "size": 17860407
+    },
+    {
+      "name": "Kunar.armamap",
+      "path": "Kunar.armamap",
+      "size": 18506303
+    },
+    {
+      "name": "Serhiivka CIE.armamap",
+      "path": "Serhiivka CIE.armamap",
+      "size": 17634560
+    },
+    {
+      "name": "Serhiivka.armamap",
+      "path": "Serhiivka.armamap",
+      "size": 15086633
+    }
+  ]
+}
