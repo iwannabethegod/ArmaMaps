@@ -2,9 +2,24 @@
   "formatVersion": 1,
   "maps": [
     {
+      "name": "Bakhmut.armamap",
+      "path": "Bakhmut.armamap",
+      "size": 24165117
+    },
+    {
+      "name": "Bakhmut_Skini.armamap",
+      "path": "Bakhmut_Skini.armamap",
+      "size": 10532278
+    },
+    {
       "name": "Belleau Wood.armamap",
       "path": "Belleau Wood.armamap",
       "size": 34227382
+    },
+    {
+      "name": "CIE_Udachne_Conflict.armamap",
+      "path": "CIE_Udachne_Conflict.armamap",
+      "size": 7243735
     },
     {
       "name": "Chernarus.armamap",
@@ -22,6 +37,16 @@
       "size": 24162275
     },
     {
+      "name": "GM_Anizay.armamap",
+      "path": "GM_Anizay.armamap",
+      "size": 23292345
+    },
+    {
+      "name": "GM_Ruha.armamap",
+      "path": "GM_Ruha.armamap",
+      "size": 18697312
+    },
+    {
       "name": "Gogland.armamap",
       "path": "Gogland.armamap",
       "size": 31298868
@@ -37,6 +62,16 @@
       "size": 18506303
     },
     {
+      "name": "MarnivkaGM.armamap",
+      "path": "MarnivkaGM.armamap",
+      "size": 3818287
+    },
+    {
+      "name": "NovobakhmutivkaGM.armamap",
+      "path": "NovobakhmutivkaGM.armamap",
+      "size": 11071388
+    },
+    {
       "name": "Serhiivka CIE.armamap",
       "path": "Serhiivka CIE.armamap",
       "size": 17634560
@@ -45,6 +80,16 @@
       "name": "Serhiivka.armamap",
       "path": "Serhiivka.armamap",
       "size": 15086633
+    },
+    {
+      "name": "Zargabad_GameMaster.armamap",
+      "path": "Zargabad_GameMaster.armamap",
+      "size": 15536365
+    },
+    {
+      "name": "Zarichne.armamap",
+      "path": "Zarichne.armamap",
+      "size": 5210670
     }
   ]
 }
